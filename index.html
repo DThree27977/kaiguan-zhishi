@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="开关芝士 — 把复杂的硬件，讲成芝士般顺滑。配置参数解读 · 芝士科普 · 装机方案 · 社群传送门" />
+<title>开关芝士 · 不聊玄学，只聊体验</title>
+<link rel="stylesheet" href="css/style.css" />
+<script>
+  // 截图/静态模式：?static=1 立即显示全部动效目标，并禁止平滑滚动以便锚点直达
+  if (/[?&]static=1/.test(location.search)) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.documentElement.classList.add('is-static');
+  }
+</script>
+</head>
+<body>
+
+<!-- 噪点 + 扫描线 -->
+<div class="fx-noise" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+
+<!-- 自定义光标 -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true">
+  <i class="cb cb-tl"></i><i class="cb cb-tr"></i>
+  <i class="cb cb-bl"></i><i class="cb cb-br"></i>
+</div>
+<div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+<!-- ========== 导航 ========== -->
+<header class="nav" id="nav">
+  <div class="nav-progress" id="navProgress"></div>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top" aria-label="开关芝士首页">
+      <svg class="brand-mark" viewBox="0 0 200 200" width="36" height="36" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="4"/>
+        <path d="M100,2 A50,50 0 0,0 100,100 A50,50 0 0,1 100,198 A98,98 0 0,1 100,2" fill="#0A0A0A"/>
+        <text x="52" y="78" text-anchor="middle" fill="#FAFAFA" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">开</text>
+        <text x="148" y="148" text-anchor="middle" fill="#0A0A0A" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">关</text>
+      </svg>
+      <span class="brand-name">开关芝士</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#specs">配置参数</a>
+      <a href="#learn">芝士科普</a>
+      <a href="#builds">装机方案</a>
+      <a href="#aftersales">售后案例</a>
+      <a href="#portals">传送门</a>
+    </nav>
+
+    <a class="btn btn-solid btn-sm nav-cta" href="#qq">加 QQ 群</a>
+
+    <button class="nav-burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#specs">配置参数</a>
+    <a href="#learn">芝士科普</a>
+    <a href="#builds">装机方案</a>
+    <a href="#aftersales">售后案例</a>
+    <a href="#portals">传送门</a>
+    <a class="btn btn-solid" href="#qq">加 QQ 群</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <!-- 四角 HUD -->
+  <div class="hud-tl" aria-hidden="true"></div>
+  <div class="hud-tr" aria-hidden="true"></div>
+  <div class="hud-bl" aria-hidden="true"></div>
+  <div class="hud-br" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker reveal is-in">
+      <span class="tick"></span> SWITCH · CHEESE · HARDWARE LAB
+    </p>
+
+    <div class="hero-logo-wrap reveal is-in" id="heroLogoWrap">
+      <svg class="hero-logo" id="heroLogo" viewBox="0 0 200 200" width="280" height="280" role="img" aria-label="开关芝士 LOGO">
+        <circle cx="100" cy="100" r="98" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="2"/>
+        <path class="logo-yin" d="M100,2 A50,50 0 0,0 100,100 A50,50 0 0,1 100,198 A98,98 0 0,1 100,2" fill="#0A0A0A"/>
+        <text class="logo-char-yin" x="52" y="78" text-anchor="middle" fill="#FAFAFA" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">开</text>
+        <text class="logo-char-yang" x="148" y="148" text-anchor="middle" fill="#0A0A0A" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">关</text>
+      </svg>
+      <div class="logo-ring" aria-hidden="true"></div>
+      <div class="logo-ring r2" aria-hidden="true"></div>
+    </div>
+
+    <h1 class="hero-title reveal is-in">
+      <span class="line"><span class="word">开关</span><span class="word outline">芝士</span></span>
+    </h1>
+
+    <p class="hero-sub reveal is-in">把复杂的硬件，讲成芝士般顺滑。</p>
+
+    <div class="hero-actions reveal is-in">
+      <a class="btn btn-solid" href="#specs">浏览配置参数</a>
+      <a class="btn btn-ghost" href="#portals">联系我们</a>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#specs" aria-label="向下滚动">
+    <span class="scroll-hint-text">SCROLL</span>
+    <span class="scroll-hint-bar"></span>
+  </a>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee m-left">
+    <div class="marquee-track">
+      <span>RTX 4070 SUPER</span><i>◆</i>
+      <span>DDR5 6000</span><i>◆</i>
+      <span>PCIe 5.0</span><i>◆</i>
+      <span>80 PLUS GOLD</span><i>◆</i>
+      <span>2K 180Hz</span><i>◆</i>
+      <span>NVMe Gen4</span><i>◆</i>
+      <span>全模组电源</span><i>◆</i>
+      <span>360 水冷</span><i>◆</i>
+      <span>RTX 4070 SUPER</span><i>◆</i>
+      <span>DDR5 6000</span><i>◆</i>
+      <span>PCIe 5.0</span><i>◆</i>
+      <span>80 PLUS GOLD</span><i>◆</i>
+      <span>2K 180Hz</span><i>◆</i>
+      <span>NVMe Gen4</span><i>◆</i>
+      <span>全模组电源</span><i>◆</i>
+      <span>360 水冷</span><i>◆</i>
+    </div>
+  </div>
+  <div class="marquee m-right">
+    <div class="marquee-track">
+      <span>ZEN 5</span><i>◆</i>
+      <span>INTEL 14TH GEN</span><i>◆</i>
+      <span>EXPO / XMP</span><i>◆</i>
+      <span>ATX 3.0</span><i>◆</i>
+      <span>VRM 16+2</span><i>◆</i>
+      <span>TLC NAND</span><i>◆</i>
+      <span>双通道</span><i>◆</i>
+      <span>PCIe 5.0 SSD</span><i>◆</i>
+      <span>ZEN 5</span><i>◆</i>
+      <span>INTEL 14TH GEN</span><i>◆</i>
+      <span>EXPO / XMP</span><i>◆</i>
+      <span>ATX 3.0</span><i>◆</i>
+      <span>VRM 16+2</span><i>◆</i>
+      <span>TLC NAND</span><i>◆</i>
+      <span>双通道</span><i>◆</i>
+      <span>PCIe 5.0 SSD</span><i>◆</i>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 配置参数 ========== -->
+<section class="section specs" id="specs">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-kicker"><span class="tick"></span> 01 / SPECS</p>
+      <h2 class="sec-title">配置参数<span class="thin"> · 看懂数字再下单</span></h2>
+      <p class="sec-desc">参数不是摆设。读懂每一项代表什么，才能把钱花在刀刃上。</p>
+    </header>
+
+    <div class="filter-tabs reveal" role="tablist" aria-label="用途筛选">
+      <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button class="tab" data-filter="game" role="tab" aria-selected="false">游戏向</button>
+      <button class="tab" data-filter="work" role="tab" aria-selected="false">生产力向</button>
+      <button class="tab" data-filter="value" role="tab" aria-selected="false">性价比向</button>
+    </div>
+
+    <div class="spec-grid" id="specGrid">
+
+      <!-- CPU -->
+      <article class="spec-card reveal" data-spec="cpu" data-tags="game work value">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="12" y="12" width="24" height="24" rx="3"/>
+            <rect x="18" y="18" width="12" height="12" rx="1.5"/>
+            <path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">CPU 处理器</h3>
+        <p class="spec-tag">算力核心</p>
+        <ul class="spec-list">
+          <li><span class="k">核心 / 线程</span><span class="v mono" data-count="16">0</span><span class="u">核 / 线程翻倍</span></li>
+          <li><span class="k">加速频率</span><span class="v mono" data-count="5.7" data-decimals="1">0</span><span class="u">GHz</span></li>
+          <li><span class="k">TDP 功耗</span><span class="v mono" data-count="125">0</span><span class="u">W 建议散热</span></li>
+          <li><span class="k">三级缓存</span><span class="v mono" data-count="32">0</span><span class="u">MB 越大越顺</span></li>
+        </ul>
+        <p class="spec-tip">看懂：核心吃多任务，频率吃单核游戏；缓存大则帧数更稳。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>办公/网游：6 核 12 线程足够。视频剪辑、3D 渲染、多开模拟器优先选 12 核以上。同代产品里，<strong>缓存与频率</strong>对游戏体验的影响常大于单纯堆核心。</p>
+        </div>
+      </article>
+
+      <!-- GPU -->
+      <article class="spec-card reveal" data-spec="gpu" data-tags="game work">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="6" y="14" width="36" height="20" rx="3"/>
+            <circle cx="18" cy="24" r="5"/><circle cx="32" cy="24" r="5"/>
+            <path d="M6 34h36M14 34v4M34 34v4"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">显卡 GPU</h3>
+        <p class="spec-tag">帧数担当</p>
+        <ul class="spec-list">
+          <li><span class="k">显存容量</span><span class="v mono" data-count="12">0</span><span class="u">GB 2K 够用</span></li>
+          <li><span class="k">显存位宽</span><span class="v mono" data-count="192">0</span><span class="u">bit 越大越稳</span></li>
+          <li><span class="k">整卡功耗</span><span class="v mono" data-count="220">0</span><span class="u">W 注意电源</span></li>
+          <li><span class="k">建议电源</span><span class="v mono" data-count="650">0</span><span class="u">W 起步</span></li>
+        </ul>
+        <p class="spec-tip">看懂：显存决定高画质上限，位宽决定高分辨率流畅度。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>只看显存 GB 数是常见误区。<strong>位宽 × 显存频率 = 显存带宽</strong>，高分辨率下带宽不够会卡顿。另关注功耗墙：散热缩水的「丐版」会降频。</p>
+        </div>
+      </article>
+
+      <!-- RAM -->
+      <article class="spec-card reveal" data-spec="ram" data-tags="game work value">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="8" y="16" width="32" height="16" rx="2"/>
+            <path d="M14 16v-4M20 16v-4M28 16v-4M34 16v-4"/>
+            <path d="M8 32v4M40 32v4"/>
+            <rect x="12" y="21" width="6" height="6"/><rect x="21" y="21" width="6" height="6"/><rect x="30" y="21" width="6" height="6"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">内存 RAM</h3>
+        <p class="spec-tag">多开引擎</p>
+        <ul class="spec-list">
+          <li><span class="k">建议容量</span><span class="v mono" data-count="32">0</span><span class="u">GB 双通道</span></li>
+          <li><span class="k">频率</span><span class="v mono" data-count="6000">0</span><span class="u">MT/s DDR5</span></li>
+          <li><span class="k">时序 CL</span><span class="v mono" data-count="30">0</span><span class="u">越低越好</span></li>
+          <li><span class="k">通道</span><span class="v mono" data-count="2">0</span><span class="u">× 8GB/16GB</span></li>
+        </ul>
+        <p class="spec-tip">看懂：两根组双通道，带宽直接翻倍，游戏帧数立竿见影。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>容量不够会卡顿，频率与时序影响延迟。装好后进 BIOS 开启 <strong>XMP / EXPO</strong>，否则内存只会跑在 4800 默认频率——这是最常踩的坑。</p>
+        </div>
+      </article>
+
+      <!-- MB -->
+      <article class="spec-card reveal" data-spec="mb" data-tags="game work value">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="6" y="8" width="36" height="32" rx="3"/>
+            <rect x="12" y="14" width="10" height="10" rx="1.5"/>
+            <rect x="26" y="14" width="10" height="6" rx="1.5"/>
+            <rect x="26" y="24" width="10" height="6" rx="1.5"/>
+            <path d="M12 30h24M12 35h16"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">主板 MB</h3>
+        <p class="spec-tag">骨架基座</p>
+        <ul class="spec-list">
+          <li><span class="k">供电相数</span><span class="v mono" data-count="16">0</span><span class="u">+2 相起步</span></li>
+          <li><span class="k">M.2 插槽</span><span class="v mono" data-count="3">0</span><span class="u">个扩展位</span></li>
+          <li><span class="k">PCIe 插槽</span><span class="v mono" data-count="2">0</span><span class="u">×16 通道</span></li>
+          <li><span class="k">内存槽</span><span class="v mono" data-count="4">0</span><span class="u">DIMM 可扩展</span></li>
+        </ul>
+        <p class="spec-tip">看懂：供电决定 CPU 能否跑满，接口决定未来能加什么。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>芯片组（B760 / X670E 等）决定扩展上限；<strong>VRM 供电散热</strong>决定高功耗 CPU 的稳定性。不必盲目上旗舰板，但供电不能缩水。</p>
+        </div>
+      </article>
+
+      <!-- SSD -->
+      <article class="spec-card reveal" data-spec="ssd" data-tags="game work value">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="8" y="14" width="32" height="20" rx="3"/>
+            <path d="M8 22h32"/>
+            <circle cx="14" cy="28" r="1.5" fill="currentColor"/>
+            <circle cx="20" cy="28" r="1.5" fill="currentColor"/>
+            <path d="M28 27h8"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">固态硬盘 SSD</h3>
+        <p class="spec-tag">速度开关</p>
+        <ul class="spec-list">
+          <li><span class="k">顺序读取</span><span class="v mono" data-count="7000">0</span><span class="u">MB/s Gen4</span></li>
+          <li><span class="k">顺序写入</span><span class="v mono" data-count="6500">0</span><span class="u">MB/s 高速</span></li>
+          <li><span class="k">容量</span><span class="v mono" data-count="2">0</span><span class="u">TB 主流甜点</span></li>
+          <li><span class="k">颗粒</span><span class="v mono">TLC</span><span class="u">优先原厂</span></li>
+        </ul>
+        <p class="spec-tip">看懂：读速影响开机与加载，写速影响大文件与素材导出。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>NVMe Gen4 是当前甜点。关注 <strong>4K 随机读写</strong>（影响系统流畅）与是否有独立缓存 / HMB。系统盘建议 1TB 起步，素材盘可另加。</p>
+        </div>
+      </article>
+
+      <!-- PSU -->
+      <article class="spec-card reveal" data-spec="psu" data-tags="game work value">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="8" y="12" width="32" height="24" rx="3"/>
+            <circle cx="24" cy="24" r="8"/>
+            <path d="M24 20v4l3 2"/>
+            <path d="M8 36h32"/>
+          </svg>
+        </div>
+        <h3 class="spec-name">电源 PSU</h3>
+        <p class="spec-tag">动力心脏</p>
+        <ul class="spec-list">
+          <li><span class="k">额定功率</span><span class="v mono" data-count="750">0</span><span class="u">W 80+ 金牌</span></li>
+          <li><span class="k">转换效率</span><span class="v mono" data-count="90">0</span><span class="u">% 典型负载</span></li>
+          <li><span class="k">模组</span><span class="v mono">全模</span><span class="u">线材随插</span></li>
+          <li><span class="k">质保</span><span class="v mono" data-count="10">0</span><span class="u">年安心用</span></li>
+        </ul>
+        <p class="spec-tip">看懂：电源是唯一不能省的件，坏电源会带走整机。</p>
+        <button class="spec-more" aria-expanded="false">参数详解 <span>+</span></button>
+        <div class="spec-extra">
+          <p>功率按「显卡 + CPU 峰值 × 1.5」估算。<strong>ATX 3.0 / 12V-2×6</strong> 对新显卡更稳。80 PLUS 金牌是效率甜点，铜牌亦可但注意品牌。</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 芝士科普 ========== -->
+<section class="section learn" id="learn">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-kicker"><span class="tick"></span> 02 / KNOWLEDGE</p>
+      <h2 class="sec-title">芝士科普<span class="thin"> · 一次讲透</span></h2>
+      <p class="sec-desc">不堆术语，只讲你能用得上的判断方法。点开卡片，把这一块吃透。</p>
+    </header>
+
+    <div class="learn-grid">
+
+      <article class="learn-card reveal">
+        <button class="learn-head" aria-expanded="false">
+          <span class="learn-num mono">01</span>
+          <span class="learn-title">CPU 参数怎么看</span>
+          <span class="learn-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="learn-body">
+          <div class="learn-inner">
+            <p><strong>核心 / 线程</strong>：核心是干活的工人，线程是工人的分身。多开、渲染、编译看核心；游戏更吃单核频率。</p>
+            <div class="bar-visual" aria-hidden="true">
+              <div class="bar-row"><span>单核游戏</span><div class="bar"><i style="--w:85%"></i></div></div>
+              <div class="bar-row"><span>多核渲染</span><div class="bar"><i style="--w:45%"></i></div></div>
+            </div>
+            <p><strong>频率</strong>：基础频率是日常，加速频率是爆发。同架构下频率越高，游戏帧数越高。</p>
+            <p><strong>TDP</strong>：不是越高越好，而是散热与主板供电的压力指标。125W 以上建议双塔风冷或 240 水冷起步。</p>
+            <p><strong>缓存</strong>：三级缓存大的 CPU，在开放世界与电竞网游里帧数更稳、1% low 更高。</p>
+            <p class="learn-check">选购口诀：游戏看频率与缓存，生产力看核心与线程，再用 TDP 倒推散热预算。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="learn-card reveal">
+        <button class="learn-head" aria-expanded="false">
+          <span class="learn-num mono">02</span>
+          <span class="learn-title">显卡不止看显存</span>
+          <span class="learn-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="learn-body">
+          <div class="learn-inner">
+            <p><strong>显存容量</strong>决定「能不能开高材质」。1080P 6–8GB 尚可，2K 建议 10–12GB，4K 与创作请 16GB+。</p>
+            <div class="bar-visual" aria-hidden="true">
+              <div class="bar-row"><span>1080P 高画质</span><div class="bar"><i style="--w:55%"></i></div></div>
+              <div class="bar-row"><span>2K 极致 + 光追</span><div class="bar"><i style="--w:78%"></i></div></div>
+              <div class="bar-row"><span>4K 创作渲染</span><div class="bar"><i style="--w:95%"></i></div></div>
+            </div>
+            <p><strong>位宽与带宽</strong>：256bit + 高速显存，高分辨率下才不掉链子。位宽缩水的「大显存」卡要警惕。</p>
+            <p><strong>核心规模与散热</strong>：同芯片下，供电与散热更强的型号能长时间维持 Boost 频率，帧数更稳。</p>
+            <p><strong>电源与接口</strong>：新卡动辄 200W+，关注 12V-2×6 与推荐电源瓦数，别让电源成为瓶颈。</p>
+            <p class="learn-check">选购口诀：先定分辨率，再定显存位宽，最后比散热与价格。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="learn-card reveal">
+        <button class="learn-head" aria-expanded="false">
+          <span class="learn-num mono">03</span>
+          <span class="learn-title">内存双通道与频率</span>
+          <span class="learn-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="learn-body">
+          <div class="learn-inner">
+            <p><strong>双通道</strong>：两根内存组通道，带宽翻倍。单根 32GB 不如 16GB×2——这是性价比最高的一课。</p>
+            <div class="bar-visual" aria-hidden="true">
+              <div class="bar-row"><span>单通道</span><div class="bar"><i style="--w:50%"></i></div></div>
+              <div class="bar-row"><span>双通道</span><div class="bar"><i style="--w:96%"></i></div></div>
+            </div>
+            <p><strong>DDR4 vs DDR5</strong>：新平台优先 DDR5，频率上限更高，带宽优势在创作与集显上更明显。</p>
+            <p><strong>XMP / EXPO</strong>：不开启就跑默认 4800。装机后第一件事：进 BIOS 打开一键超频配置。</p>
+            <p><strong>时序 CL</strong>：同频率下 CL 越低延迟越低，电竞场景可感知；日常使用差距不大。</p>
+            <p class="learn-check">选购口诀：容量够用（16/32GB）→ 必须双通道 → 再考虑高频与低时序。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="learn-card reveal">
+        <button class="learn-head" aria-expanded="false">
+          <span class="learn-num mono">04</span>
+          <span class="learn-title">电源千万别省</span>
+          <span class="learn-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="learn-body">
+          <div class="learn-inner">
+            <p><strong>额定功率</strong>：按整机峰值留 30–50% 余量。高端显卡瞬时功耗可达额定 2 倍，ATX 3.0 更能扛。</p>
+            <div class="bar-visual" aria-hidden="true">
+              <div class="bar-row"><span>办公核显</span><div class="bar"><i style="--w:35%"></i></div></div>
+              <div class="bar-row"><span>主流独显</span><div class="bar"><i style="--w:62%"></i></div></div>
+              <div class="bar-row"><span>旗舰双卡 / 创作</span><div class="bar"><i style="--w:92%"></i></div></div>
+            </div>
+            <p><strong>80 PLUS</strong>：铜/银/金/白金是转换效率等级。金牌是效率与价格的甜点，长期开机更省电。</p>
+            <p><strong>全模组</strong>：线材随用随插，机箱风道更干净，装机更友好。</p>
+            <p><strong>保护机制</strong>：OVP / OCP / SCP 等齐全的品牌电源，才是整机的保险丝。</p>
+            <p class="learn-check">选购口诀：功率留余量，认证看金牌，认准大厂与长质保。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 装机方案 ========== -->
+<section class="section builds" id="builds">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-kicker"><span class="tick"></span> 03 / BUILDS</p>
+      <h2 class="sec-title">装机方案<span class="thin"> · 11月下旬</span></h2>
+      <p class="sec-desc">参考配置会随行情波动，思路不变：看中直接带图联系我们即可，正在放出1.5%补贴活动。</p>
+    </header>
+
+    <div class="build-grid">
+
+      <article class="build-card reveal">
+        <div class="build-tier mono">TIER 01</div>
+        <h3 class="build-name">入门办公</h3>
+        <p class="build-use">文档 · 网课 · 轻度剪辑</p>
+        <div class="build-price mono">¥2,999</div>
+        <ul class="build-list">
+          <li><span>CPU</span><span>i5-14400 10核16线程 / 核显</span></li>
+          <li><span>主板</span><span>华硕 B760M-K D4</span></li>
+          <li><span>显卡</span><span>核心显卡</span></li>
+          <li><span>内存</span><span>威刚 VD4 16G 3200</span></li>
+          <li><span>固态</span><span>赛可驰 X4000 512G</span></li>
+          <li><span>电源</span><span>酷冷至尊 650W 铜牌</span></li>
+          <li><span>散热</span><span>挑战者 SE</span></li>
+        </ul>
+        <button class="btn btn-ghost btn-block copy-build" data-copy="【开关芝士·入门办公 ¥2999】CPU: i5-14400 10核16线程/核显 | 主板: 华硕B760M-K D4 | 显卡: 核心显卡 | 内存: 威刚VD4 16G 3200 | 固态: 赛可驰X4000 512G | 电源: 酷冷至尊650w铜牌 | 散热: 挑战者SE">复制配置单</button>
+      </article>
+
+      <article class="build-card is-featured reveal">
+        <div class="build-badge">推荐</div>
+        <div class="build-tier mono">TIER 02</div>
+        <h3 class="build-name">电竞主流</h3>
+        <p class="build-use">2K 高刷 · 3A · 直播</p>
+        <div class="build-price mono">¥8,399</div>
+        <ul class="build-list">
+          <li><span>CPU</span><span>i5-14490F 10核16线程</span></li>
+          <li><span>主板</span><span>微星 B760M-A WIFI D4</span></li>
+          <li><span>显卡</span><span>耕升 5060 Ti 8G 追风</span></li>
+          <li><span>内存</span><span>阿斯加特 16G×2</span></li>
+          <li><span>固态</span><span>金邦 G7T 1T</span></li>
+          <li><span>电源</span><span>酷冷至尊 650W 铜牌</span></li>
+          <li><span>散热</span><span>酷冷 Hyper 620</span></li>
+        </ul>
+        <button class="btn btn-solid btn-block copy-build" data-copy="【开关芝士·电竞主流 ¥8399】CPU: i5-14490F 10核16线程 | 主板: 微星B760M-A WIFI D4 | 显卡: 耕升5060TI 8G追风 | 内存: 阿斯加特16GX2 | 固态: 金邦G7T 1T | 电源: 酷冷至尊650w铜牌 | 散热: 酷冷Hyper 620">复制配置单</button>
+      </article>
+
+      <article class="build-card reveal">
+        <div class="build-tier mono">TIER 03</div>
+        <h3 class="build-name">发烧旗舰</h3>
+        <p class="build-use">4K 光追 · 3D · 重度创作</p>
+        <div class="build-price mono">¥27,339</div>
+        <ul class="build-list">
+          <li><span>CPU</span><span>Ultra 7 270KP</span></li>
+          <li><span>主板</span><span>华硕 Z890-P WIFI</span></li>
+          <li><span>显卡</span><span>耕升 5080 16G 追风</span></li>
+          <li><span>内存</span><span>机械师 曙光 24G×2 灯条</span></li>
+          <li><span>固态</span><span>铠侠 VD10 2T</span></li>
+          <li><span>电源</span><span>航嘉 MVP 1000W 白金全模</span></li>
+          <li><span>散热</span><span>龙影二代 LCD 版</span></li>
+        </ul>
+        <button class="btn btn-ghost btn-block copy-build" data-copy="【开关芝士·发烧旗舰 ¥27339】CPU: Ultra 7 270KP | 主板: 华硕Z890-P WIFI | 显卡: 耕升5080 16G追风 | 内存: 机械师曙光 24GX2灯条 | 固态: 铠侠VD10 2T | 电源: 航嘉MVP 1000W白金全模 | 散热: 龙影二代LCD版">复制配置单</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 售后流程 & 案例 ========== -->
+<section class="section aftersales" id="aftersales">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-kicker"><span class="tick"></span> 04 / SERVICE</p>
+      <h2 class="sec-title">售后流程 &amp; 案例<span class="thin"> · 买得放心</span></h2>
+      <p class="sec-desc">不是卖完就消失。带图联系我们，问题一定闭环到底。</p>
+    </header>
+
+    <!-- 售后流程 -->
+    <div class="flow reveal">
+      <div class="flow-step">
+        <div class="flow-num mono">01</div>
+        <h3 class="flow-title">带图反馈</h3>
+        <p class="flow-desc">到货后全程录像拆封，遇到问题直接联系我们</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <div class="flow-num mono">02</div>
+        <h3 class="flow-title">快速诊断</h3>
+        <p class="flow-desc">24 小时内响应定位</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <div class="flow-num mono">03</div>
+        <h3 class="flow-title">方案确认</h3>
+        <p class="flow-desc">维修 / 换新 / 退款说清楚</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <div class="flow-num mono">04</div>
+        <h3 class="flow-title">处理执行</h3>
+        <p class="flow-desc">寄修或上门，全程可追踪</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <div class="flow-num mono">05</div>
+        <h3 class="flow-title">烤机复测</h3>
+        <p class="flow-desc">整机压力测试后再交付</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <div class="flow-num mono">06</div>
+        <h3 class="flow-title">质保回访</h3>
+        <p class="flow-desc">交付后主动回访跟进</p>
+      </div>
+    </div>
+
+    <!-- 售后案例 -->
+    <div class="case-grid">
+
+      <article class="case-card is-featured reveal">
+        <div class="case-badge">实录</div>
+        <div class="case-tag mono">CASE 01 · 小黑盒</div>
+        <h3 class="case-title">装机售后全过程实录</h3>
+        <p class="case-desc">一位用户在小黑盒记录的售后经历：从发现问题、带图沟通、定位处理到最终交付复测。过程公开可查，欢迎对照监督。</p>
+        <ul class="case-points">
+          <li>带图沟通，问题描述零门槛</li>
+          <li>处理进度实时同步</li>
+          <li>交付前完整烤机复测</li>
+        </ul>
+        <a class="btn btn-solid" href="https://www.xiaoheihe.cn/app/bbs/link/135823367" target="_blank" rel="noopener noreferrer">查看小黑盒原文 →</a>
+      </article>
+
+      <article class="case-card reveal">
+        <div class="case-tag mono">CASE 02</div>
+        <h3 class="case-title">点亮失败 · 48 小时换新</h3>
+        <p class="case-desc">客户到手无法开机，视频连线排查确认为配件故障，直接整件换新并复测点亮，来回运费我们承担。</p>
+        <ul class="case-points">
+          <li>远程连线排查，先省时间</li>
+          <li>确认故障即换新，不来回扯皮</li>
+          <li>换新件同样走烤机复测</li>
+        </ul>
+      </article>
+
+      <article class="case-card reveal">
+        <div class="case-tag mono">CASE 03</div>
+        <h3 class="case-title">蓝屏排查 · 软件层免费指导</h3>
+        <p class="case-desc">客户使用中出现蓝屏，远程协助排查为驱动与 BIOS 设置问题，纯软件层免费指导解决，硬件不动一刀。</p>
+        <ul class="case-points">
+          <li>先分清软硬件责任</li>
+          <li>能远程解决绝不让你寄修</li>
+          <li>指导记录整理成文档留存</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 传送门 ========== -->
+<section class="section portals" id="portals">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-kicker"><span class="tick"></span> 05 / PORTALS</p>
+      <h2 class="sec-title">找到我们<span class="thin"> · 一键传送</span></h2>
+      <p class="sec-desc">内容在各平台同步更新，点击按钮直达（新标签页打开）。</p>
+    </header>
+
+    <div class="portal-grid">
+      <a class="portal-card reveal" href="https://www.xiaohongshu.com/user/profile/5bee692ccdd7070001f13839?xsec_token=ABRrdZBygzAs6YkozX26zCUDvx-eGp55eSusY4YthL8p8%3D&xsec_source=pc_search" target="_blank" rel="noopener noreferrer" data-portal>
+        <span class="portal-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="10" width="32" height="28" rx="6"/><path d="M18 20h12M18 28h8"/><circle cx="34" cy="30" r="3"/></svg>
+        </span>
+        <span class="portal-name">小红书</span>
+        <span class="portal-desc">装机图文 · 开箱笔记</span>
+        <span class="portal-go mono">GO →</span>
+      </a>
+
+      <a class="portal-card reveal" href="https://v.douyin.com/PNrUSmHG4cg/" target="_blank" rel="noopener noreferrer" data-portal>
+        <span class="portal-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="24" cy="24" r="14"/><path d="M24 14v20M18 20c4 2 8 2 12 0M18 28c4-2 8-2 12 0"/></svg>
+        </span>
+        <span class="portal-name">抖音</span>
+        <span class="portal-desc">短视频评测 · 装机实录</span>
+        <span class="portal-go mono">GO →</span>
+      </a>
+
+      <a class="portal-card reveal" href="https://www.xiaoheihe.cn/bbs/user_profile_share?user_id=ec4767a9cd2d&h_src=heyboxapp" target="_blank" rel="noopener noreferrer" data-portal>
+        <span class="portal-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="10" y="12" width="28" height="24" rx="4"/><path d="M16 20h16M16 26h10"/><path d="M20 32h8"/></svg>
+        </span>
+        <span class="portal-name">小黑盒</span>
+        <span class="portal-desc">游戏硬件 · 配置讨论</span>
+        <span class="portal-go mono">GO →</span>
+      </a>
+
+      <a class="portal-card reveal" href="https://m.tb.cn/h.jLGevhug79s0uCV" target="_blank" rel="noopener noreferrer" data-portal>
+        <span class="portal-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="12" y="18" width="24" height="18" rx="3"/><path d="M18 18v-2a6 6 0 0 1 12 0v2"/><path d="M20 26h8"/></svg>
+        </span>
+        <span class="portal-name">淘宝</span>
+        <span class="portal-desc">官方店铺 · 正品硬件</span>
+        <span class="portal-go mono">GO →</span>
+      </a>
+    </div>
+
+    <!-- QQ 群 -->
+    <div class="qq-panel reveal" id="qq">
+      <div class="qq-left">
+        <p class="qq-kicker mono">QQ GROUP</p>
+        <h3 class="qq-title">加入用户交流群</h3>
+        <p class="qq-desc">装机答疑 · 配置互助 · 优惠同步。有问题群里问，比翻十篇评测快。</p>
+        <ol class="qq-steps">
+          <li><span class="step-n mono">1</span> 复制群号或点击一键加群</li>
+          <li><span class="step-n mono">2</span> QQ 搜索并申请入群</li>
+          <li><span class="step-n mono">3</span> 备注「官网」快速通过</li>
+        </ol>
+      </div>
+      <div class="qq-right">
+        <div class="qq-number mono" id="qqNumber">580566089</div>
+        <div class="qq-actions">
+          <button class="btn btn-solid" id="copyQQ">复制群号</button>
+          <a class="btn btn-ghost" href="https://qm.qq.com/q/580566089" target="_blank" rel="noopener noreferrer">一键加群</a>
+        </div>
+        <p class="qq-note">入群备注「官网」，审核更快通过。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="4"/>
+        <path d="M100,2 A50,50 0 0,0 100,100 A50,50 0 0,1 100,198 A98,98 0 0,1 100,2" fill="#0A0A0A"/>
+        <text x="52" y="78" text-anchor="middle" fill="#FAFAFA" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">开</text>
+        <text x="148" y="148" text-anchor="middle" fill="#0A0A0A" font-size="52" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif">关</text>
+      </svg>
+      <div>
+        <div class="footer-name">开关芝士</div>
+        <p class="footer-tag">把复杂的硬件，讲成芝士般顺滑。</p>
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="#specs">配置参数</a>
+      <a href="#learn">芝士科普</a>
+      <a href="#builds">装机方案</a>
+      <a href="#aftersales">售后案例</a>
+      <a href="#portals">传送门</a>
+      <a href="#qq">QQ 群</a>
+    </nav>
+
+    <div class="footer-meta">
+      <p>© 2025 开关芝士 · SWITCH CHEESE</p>
+      <p class="footer-fine">本站为品牌展示与科普内容页，硬件参数仅供参考，请以实购规格为准。</p>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="返回顶部">
+    <svg viewBox="0 0 200 200" width="28" height="28" aria-hidden="true">
+      <circle cx="100" cy="100" r="98" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="4"/>
+      <path d="M100,2 A50,50 0 0,0 100,100 A50,50 0 0,1 100,198 A98,98 0 0,1 100,2" fill="#0A0A0A"/>
+    </svg>
+  </button>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
